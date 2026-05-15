@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-05-15
+
+### Clarified
+
+- FR11.6 step 5: single-line binding `trailing-content` MUST have host-language comment closing delimiters stripped (e.g., ` -->` in HTML comments, ` */` in C-style block comments) before being stored as the `comment` field. Applies the same host-syntax removal as FR11.2 mandates for declarative marker bodies. The comment field carries authored content only, never host comment syntax. Affects single-line `@scry.bind` markers hosted inside HTML or C-style block comments.
+- Added Tests 23–24 covering HTML and C-style comment closer stripping.
+
 ## [1.0.3] - 2026-05-15
 
 ### Changed
