@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-05-15
+
+### Added
+
+- FR4.A (non-normative): Field Authoring Quality. Documents the ranking model (marker fields improve rank, not findability — body FTS handles findability), and four authoring patterns: `Also:` keyword cluster at the end of `summary`, classifier+bare-keyword dual-form `tags`, verb-shaped `applies` phrases, and dual-form `seeded_questions` (full questions + fragment queries). No conformance change; no parser updates required.
+
 ## [1.0.4] - 2026-05-15
 
 ### Clarified
