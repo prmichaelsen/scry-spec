@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-05-15
+
+### Fixed
+
+- Test suite cleanup: removed three orphaned duplicate tests (old Tests 14, 15, 16) that were left in the Tests section from before block-form binding tests were inserted. The duplicate Test 14 (markdown header resolution) was already covered by Test 15. The duplicate Test 15 (emphasized text resolution) contradicted FR6's explicit guidance that emphasis is NOT a recommended definition pattern. The duplicate Test 16 (list-item resolution) was useful — retained as new Test 25, properly numbered in sequence.
+
 ## [1.0.5] - 2026-05-15
 
 ### Added
