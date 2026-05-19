@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-05-19
+
+### Clarified
+
+- FR4: added `rationale` semantics note. The `rationale` field states
+  *why an artifact exists* — the problem it solves or the role it
+  fills. Explicitly rules out findability claims ("invisible to scry
+  without this") and consequence-of-not-reading framing. For lessons,
+  "to prevent X" is valid because that is the reason the lesson was
+  written; for designs and specs, the rationale is the role the
+  artifact plays. Updated FR4 example to illustrate correct form. No
+  parser conformance change; no parser updates required.
+
 ## [1.0.6] - 2026-05-15
 
 ### Fixed
