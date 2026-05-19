@@ -7,6 +7,60 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-05-19
+
+### Added
+
+- FR4.B (Extras Field — Structured Metadata): a new optional
+  `extras` field on `@scry.entry` markers. The field carries a
+  single-depth YAML mapping of string keys to scalar values
+  (string, number, boolean, null) — designed for artifact-with-
+  measurements records such as deliverable ledgers, benchmark
+  results, cost rollups, and similar. Nested maps and lists are
+  NOT permitted in v1.1; this constraint may relax in a future
+  minor version once query patterns stabilize.
+- Size cap: serialized `extras` MUST NOT exceed 4 KB per marker.
+  Parsers SHOULD warn at the cap; MAY reject; MUST NOT silently
+  truncate. The cap is a guardrail against the body-bloat /
+  index-store-corruption failure mode that lesson.scry-db-bloat-
+  corruption recorded.
+- SHOULD-level queryability expectation: backends that index
+  markers into a queryable store SHOULD expose `extras` as
+  structured queryable data (typically a JSON column with path
+  access — JSON1 in SQLite, JSONB in PostgreSQL, etc.).
+- Non-normative canonical key conventions for common cases
+  (`cost_usd`, `duration_seconds`, `tokens_*`, `wakes`, `turns`,
+  `model`) — informative guidance to reduce cross-marker drift,
+  not a normative requirement.
+
+### Parser Compliance
+
+- Conforming parsers MUST recognize `extras` as a known field
+  (no longer just pass-through under FR11.5).
+- Conforming parsers MUST preserve `extras` structurally in
+  their output — as a map, not a stringified blob.
+- Conforming parsers SHOULD warn on nested values, list values,
+  and oversized payloads. The MUST-level rule is non-truncation.
+
+### Backward Compatibility
+
+- Additive: `extras` is optional. Markers authored against v1.0
+  remain fully conformant under v1.1.
+- Forward-compatible: v1.0 parsers will not error on markers
+  that include `extras` (FR11.5 already permitted unknown
+  fields); they will simply pass the field through as
+  unstructured data.
+
+### Notes for Implementors
+
+- Reference parsers `scry-parse-py` and `scry-parse-ts` should
+  bump to a minor version adding `extras` to the known-field
+  set with structured-output semantics.
+- Backends (e.g., scry-worker's SQLite index) should add an
+  `extras` JSON1 column on `scry__doc` and surface it through
+  the standard query interface. Backfill is not required —
+  legacy markers carry NULL.
+
 ## [1.0.7] - 2026-05-19
 
 ### Clarified
