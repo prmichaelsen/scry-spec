@@ -7,6 +7,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-05-19
+
+### Changed
+
+- Overview section rewritten to present scry's two purposes as
+  co-equal: discovery and recall by meaning (via `@scry.entry`),
+  and traceability between artifacts (via `@scry.bind`). Prior
+  framing led with bidirectional traceability and treated
+  discovery as implicit; the rewrite makes recall — the universal
+  affordance carried by every `@scry.entry` — first-class.
+  Originated as a framing CR from the substrate while drafting
+  scryspec.com landing copy: the existing intro made scry sound
+  narrower than it actually is.
+- FR14 "Recommended Idiom" subsection sharpened. Introduces an
+  explicit **structural edge** definition — a relationship a
+  future reader will plausibly traverse backward (*"what points
+  at this?"*) or by type (`depends_on` / `implements` /
+  `supersedes`) — as the concrete test for when to promote a
+  soft reference to a formal `@scry.bind`. Incidental prose
+  mentions of scry IDs remain soft references; FR14's existing
+  guarantees about soft references are unchanged.
+
+### Parser Compliance
+
+- No conformance change. v1.1.0 parsers are fully v1.1.1
+  conformant without modification.
+
+### Migration
+
+- None required.
+
 ## [1.1.0] - 2026-05-19
 
 ### Added

@@ -6,7 +6,11 @@ scry-spec defines a portable marker format that can be embedded in any text file
 
 ## What scry markers enable
 
-A single scry marker in a source file creates **bidirectional traceability**: tools and agents can answer questions like:
+Scry markers serve two purposes:
+
+**1. Discovery and recall by meaning.** Every file can carry a `@scry.entry` marker that declares what it is — id, kind, summary, tags, seeded questions. A future agent or reader who has not seen the file before can find it by topic, by question, or by phrase. The index answers *"what do we know about X?"* before any cross-reference is followed. Recall is scry's primary, universal affordance.
+
+**2. Traceability between artifacts.** A single `@scry.bind` marker in a source file creates **bidirectional traceability**: tools and agents can answer questions like:
 
 - *"What code implements this requirement?"*
 - *"Which test verifies this scenario?"*
@@ -14,6 +18,8 @@ A single scry marker in a source file creates **bidirectional traceability**: to
 - *"What's the rationale behind this code?"*
 
 …by following lightweight pointers between source code and documentation.
+
+The two purposes are independent — an `@scry.entry` is useful on its own (the file is now discoverable by meaning), and `@scry.bind` connects artifacts whose entries were minted independently. Most files carry only an entry; binds are added where a structural relationship between two artifacts is worth recording.
 
 ## Repository structure
 
