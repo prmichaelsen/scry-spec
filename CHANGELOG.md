@@ -7,6 +7,49 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-05-21
+
+### Added
+
+- `kind: goal` to the FR8 baseline kind enumeration. A `goal` marker
+  declares an objective; its completion is *derived* from a
+  deliverable set, not declared on the goal marker itself.
+- `satisfies` to FR4 Truly Optional Fields. Array of goal IDs that
+  this artifact satisfies. Array form only; scalars rejected per
+  FR4 v1.0.3 rule.
+- `satisfies` to the FR12 predicate vocabulary. Materialized as a
+  typed edge from artifact → goal in conforming backends.
+- Invariant **INV-GOAL-COMPLETION**: write-time validators MUST
+  reject hand-edited `status: met` on a `kind: goal` marker.
+  Met-ness is computed from the deliverable set, never declared.
+  `abandoned` remains the only authoritative goal-status value
+  carried on the goal marker itself.
+
+### Origin
+
+CR from the architect track (2026-05-21T21:10Z), bundling two
+additive changes jointly required to unblock the goal-centric
+planning model (design.goal-centric-planning~e2112421). Originator
+confirmed Q1 G-A (`kind=goal`), Q2 R-A (`predicate=satisfies`),
+Q3 (`abandoned` only — derive everything else) on 2026-05-21.
+
+### Parser Compliance
+
+Additive change. v1.1 markers remain fully conformant. Conforming
+parsers v1.2.0+ MUST:
+
+- Recognize `satisfies` on `@scry.entry` body and reject scalar
+  values (array form only).
+- Materialize each `satisfies` element as a typed edge with
+  predicate `satisfies` in the implementation's relation surface.
+- Preserve `kind: goal` markers per FR8 (never coerce). Parsers
+  MAY (but are not required to) enforce INV-GOAL-COMPLETION at
+  write time; validating implementations MUST.
+
+The full `spec.goal` (FR/INV/CT structure for the goal marker) is
+authored downstream by the consumer adopting the goal-centric
+planning model.
+
 ## [1.1.2] - 2026-05-21
 
 ### Added
