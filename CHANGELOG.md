@@ -7,6 +7,53 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.2] - 2026-05-21
+
+### Added
+
+- New non-normative section "Recommended Operating Discipline"
+  defining five named disciplines that describe how scry is *used
+  effectively*, as distinct from how markers are written and parsed:
+  - **D1** — Orient by scry before reading files.
+  - **D2** — Search for a prior lesson before fixing an unexpected
+    failure.
+  - **D3** — Mark every created artifact.
+  - **D4** — Author marker fields for the queries that will hit
+    them (references FR4.A).
+  - **D5** — Use bindings to connect implementations to what they
+    fulfill (references FR14).
+- "Canonical Minimal Form" subsection: a verbatim text block intended
+  for inclusion in scry-consumer tool surfaces (MCP `instructions`
+  field, CLI help text, agent-SDK system-prompt fragments) so the
+  operating discipline travels with the tool rather than being
+  reinvented in each consumer's own documentation.
+
+### Origin
+
+CR from the substrate (2026-05-21T06:39:59Z): a project that mounts
+the scry MCP server should not need to hand-author scry-usage
+discipline in its own CLAUDE.md / wake.md. Operating discipline that
+is true for every scry consumer belongs in the spec, not duplicated
+per consumer. scry-spec authors the canonical content; consumer
+tools surface it.
+
+### Parser Compliance
+
+- No conformance change. v1.1.0 / v1.1.1 parsers are fully v1.1.2
+  conformant without modification.
+
+### Implementer Guidance (Non-Parser)
+
+- Tool implementations that already expose an `instructions`-type
+  surface (MCP servers in particular) SHOULD update that surface to
+  carry the Canonical Minimal Form. Existing consumers that
+  hand-authored similar guidance MAY trim their own copies to a
+  pointer once the tool surfaces the discipline natively.
+
+### Migration
+
+- None required.
+
 ## [1.1.1] - 2026-05-19
 
 ### Changed
