@@ -7,6 +7,60 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-13
+
+### Changed
+
+- Extended `{kind}` pattern in the Notation / Format Variables table
+  from `[a-z]+` to `[a-z]+(-[a-z]+)*`. Single hyphens between
+  lowercase words are now valid in kind identifiers. No leading,
+  trailing, or doubled hyphens.
+- Updated FR7 validation regex from
+  `^[a-z]+\.[a-z0-9-]+~[a-f0-9]{8}$` to
+  `^[a-z]+(-[a-z]+)*\.[a-z0-9-]+~[a-f0-9]{8}$`.
+- Added kind-field pattern note to FR8: the `kind` field MUST match
+  `[a-z]+(-[a-z]+)*` — the same pattern used in the id's kind segment,
+  and the two MUST agree.
+
+### Added
+
+- Tests 26–29 covering hyphenated kinds: valid (`security-audit-finding`),
+  leading-hyphen invalid, trailing-hyphen invalid, doubled-hyphen invalid.
+
+### Origin
+
+Downstream design (per-person memory store) needed custom kinds such
+as `security-audit-finding` and `deployment-runbook`. FR10 Design
+Guidelines already recommended hyphenated custom kinds as safe and
+specific, but FR7's regex rejected them because the kind segment only
+allowed `[a-z]+`. Originated 2026-12-13.
+
+### Parser Compliance
+
+Backward-compatible: all previously valid IDs remain valid. This
+change only accepts IDs that conforming parsers previously rejected.
+
+Implementations that validate the kind segment in the `id` field
+or validate the `kind` field directly SHOULD update their patterns
+to `[a-z]+(-[a-z]+)*`. Implementations that do not validate these
+patterns are already conformant.
+
+The following implementations are known to validate the kind pattern
+and need a follow-up update:
+
+- **scry-parse-py** (`scry_parse/consts.py` — `ID_REGEX`):
+  `r'^[a-z]+\.[a-z0-9-]+~[a-f0-9]{8}$'` → allow hyphenated kind segment.
+- **scry-parse-ts** (`@prmichaelsen/scry-parse`, `dist/index.js:627` —
+  `ID_REGEX`; also `mintId` strips non-`[a-z]` from kind at index.js:741,
+  which would remove hyphens from hyphenated kinds at mint time).
+- **scry-mcp** (Python MCP server): depends on scry-parse-py for
+  `validate()` calls; also carries `SCRY_SPEC_VERSION = "1.2.0"` in
+  `src/scry/domain/markers.py` which should be bumped to `"1.3.0"`.
+  `mint.py`'s `_validate_prefix` already accepts hyphens in prefix
+  (`[A-Za-z0-9._-]+`) — no regex change needed there.
+- **scry-vscode** (VS Code extension): uses scry-parse-ts; needs
+  an update when scry-parse-ts ships the new regex.
+
 ## [1.2.0] - 2026-05-21
 
 ### Added
