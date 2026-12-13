@@ -29,7 +29,10 @@ scry-spec/
 ├── CHANGELOG.md    # Cross-version change history (Keep a Changelog format)
 ├── head.md         # Symlink to the latest spec version (possibly unstable)
 ├── lts.md          # Symlink to the current LTS version
-└── v1.0.md         # scry-spec v1.0.x (current LTS and HEAD)
+├── v1.0.md         # scry-spec v1.0.x
+├── v1.1.md         # scry-spec v1.1.x
+├── v1.2.md         # scry-spec v1.2.x (current LTS)
+└── v1.3.md         # scry-spec v1.3.x (current HEAD)
 ```
 
 ### Version policy

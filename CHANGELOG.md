@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `lts.md` now points to `v1.2.md` (was `v1.0.md`). v1.2 is the
+  version the reference Python implementations (scry-parse 1.2.x,
+  scry-mcp) conform to. No spec text changed.
+
 ## [1.3.0] - 2026-12-13
 
 ### Changed
