@@ -13,6 +13,58 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   version the reference Python implementations (scry-parse 1.2.x,
   scry-mcp) conform to. No spec text changed.
 
+## [1.3.1] - 2026-12-14
+
+### Changed
+
+- **INV-GOAL-COMPLETION widened from denylist to allowlist.** A
+  `kind: goal` marker MUST now store exactly one of `{draft,
+  abandoned}` in the `status` field. `active`, `active-blocked`,
+  and `met` are now explicitly invalid — all three are view-computed
+  states and were already semantically invalid; this change closes
+  the enforcement gap. The `valid=False` + `INV-GOAL-COMPLETION`
+  path is unchanged; the check now fires on three values instead
+  of one.
+- Corrected the goal-kind semantics description: prior text listed
+  `draft` as a view-computed (derived) value alongside `active`,
+  `active-blocked`, and `met`. This was incorrect. `draft` is a
+  valid authored status (the initial state of a new goal); only
+  `active`, `active-blocked`, and `met` are derived.
+
+### Added
+
+- Consumer note on `kind=goal` querying: since all stored goal
+  markers carry `{draft, abandoned}` only, filtering on
+  `status = 'active'` returns zero rows. The note directs
+  consumers to `spec.goal §FR2` for the view-based query pattern.
+
+### Origin
+
+CR from spec-writer 2026-09-21T21:03Z:
+`cr-inv-goal-completion-extend-to-active-statuses`. Amendment from
+architect 2026-09-21T21:51Z:
+`cr-amendment-inv-goal-completion-add-consumer-note`. Preceded by
+architect adjudication that MUST-reject is correct (option a,
+2026-09-21T21:00Z). scry-worker pre-implemented the paired
+scry-parse + scry-mcp changes (committed, unpublished, pending this
+CR acceptance) on 2026-09-21T22:00Z.
+
+### Parser Compliance
+
+No new parsing capabilities required. Implementations that
+currently validate `INV-GOAL-COMPLETION` by checking only
+`status: met` SHOULD widen their check to also reject `active` and
+`active-blocked`. Conformance tests CT-NEW-1 and CT-NEW-2 cover
+the two new cases:
+
+- **CT-NEW-1**: `kind=goal` + `status: active` → `valid=False` +
+  `INV-GOAL-COMPLETION`.
+- **CT-NEW-2**: `kind=goal` + `status: active-blocked` →
+  `valid=False` + `INV-GOAL-COMPLETION`.
+
+Non-validating parsers are unaffected; FR8 preserve-as-is behavior
+applies as before.
+
 ## [1.3.0] - 2026-12-13
 
 ### Changed
