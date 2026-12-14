@@ -13,6 +13,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   version the reference Python implementations (scry-parse 1.2.x,
   scry-mcp) conform to. No spec text changed.
 
+## [1.3.2] - 2026-12-14
+
+### Added
+
+- **FR9 Scope Clarification.** Added a normative note clarifying that
+  the `status` field describes the findability state of the marker
+  record itself — not the operational lifecycle state of the artifact
+  it annotates.
+
+  When an artifact needs its own lifecycle vocabulary (e.g., a goal
+  that progresses through active/blocked/met states), that state MUST
+  be tracked via a kind-specific contract — typically a downstream spec
+  that defines derived computation or a separate schema field — not by
+  overloading the `status` field.
+
+  Practical implication: `status: active` means "this marker is
+  current and in use." It makes no claim about the artifact's own
+  operational phase. Consumers needing operational state must consult
+  the artifact's kind-level spec for the correct query pattern.
+
+### Parser Compliance
+
+No conformance change. This is a clarification patch. No parser
+updates required; no new validation rules introduced.
+
+### Origin
+
+CR from originator 2026-05-23T23:32Z:
+`cr-scry-marker-status-field-semantics-collide-with-reader`.
+Disposition: option 3 (spec clarification). Decision logged at
+`agent/runtime/tracks/scry-spec/state/decisions.yaml` as
+`v1.3.2-status-scope-clarification`.
+
 ## [1.3.1] - 2026-12-14
 
 ### Changed
