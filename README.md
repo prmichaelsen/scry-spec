@@ -32,7 +32,8 @@ scry-spec/
 ├── v1.0.md         # scry-spec v1.0.x
 ├── v1.1.md         # scry-spec v1.1.x
 ├── v1.2.md         # scry-spec v1.2.x (current LTS)
-└── v1.3.md         # scry-spec v1.3.x (current HEAD)
+├── v1.3.md         # scry-spec v1.3.x
+└── v2.0.md         # scry-spec v2.0.x (proposed; current HEAD)
 ```
 
 ### Version policy
