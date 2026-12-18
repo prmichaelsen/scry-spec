@@ -5,6 +5,37 @@ All notable changes to scry-spec will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-18 (proposed)
+
+Proposal for review; not adopted. See `PROPOSAL.md`.
+
+### Added
+
+- **FR9.B Lifecycle.** New optional top-level `lifecycle` field on
+  `@scry.entry`: the workflow state of the thing the marker describes
+  (task `in_progress`, design `decided`, opinion `answered`). The
+  vocabulary is per kind and open, like `kind`. Parsers recognize and
+  preserve it; backends SHOULD index it like `status`.
+- Migration and Compatibility section, with a mapping from common v1.x
+  custom statuses to `status` plus `lifecycle`.
+- Tests 30-34.
+
+### Changed (breaking)
+
+- **FR9 Status is a fixed enum**: `draft`, `active`, `deprecated`,
+  `superseded`. Other values are non-conformant: parsers warn, do not
+  error, and preserve the value. `superseded` is new. The v1.x custom
+  status extension point is removed.
+- **`goal` markers**: `abandoned` moves from `status` to `lifecycle`;
+  `status: active` becomes valid on a goal; INV-GOAL-COMPLETION is
+  revised accordingly.
+- `head.md` points to `v2.0.md`.
+
+### Parser Compliance
+
+Parsers need follow-up changes; none are part of this proposal. See
+"Migration and Compatibility" in `v2.0.md`.
+
 ## [Unreleased]
 
 ### Changed
