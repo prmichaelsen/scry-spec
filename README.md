@@ -72,6 +72,62 @@ Humans usually interact with markers indirectly: through tools that surface mark
 
 Direct human authoring is supported but not the primary use case. The marker syntax is intentionally simple enough that humans can write markers when needed, but agents — generating markers as a side effect of their work — are the dominant authors in practice.
 
+## Conventions (non-normative)
+
+This section is not part of the contract. No spec version requires it, and
+no parser is required to implement it.
+
+### Marking a span of content with a paired-bind convention
+
+The contract has no marker for a span of content. Marking one today is
+feasible, and it is a legal use of the contract as written: place one
+ordinary `@scry.bind` before the content and one after it, and pair them
+by a convention at the start of each bind's comment. FR2 makes the bind
+comment free-form text, so this is not a misuse of `@scry.bind`.
+
+```
+# @scry.bind retry-loop-start~a1b2c3d4 spec.auth~abcd1234#FR3 range:start retry-1 token refresh
+...the lines being marked...
+# @scry.bind retry-loop-end~b2c3d4e5 spec.auth~abcd1234#FR3 range:end retry-1
+```
+
+The comment begins with `range:start <pair-id>` or `range:end <pair-id>`,
+and the two binds with the same pair id make one span. Use the line form
+for both binds.
+
+- **A tool that does not know the convention** reads two point binds.
+  That is the correct degradation: each bind is still valid and still
+  links its place in the file to the target.
+- **A tool that knows the convention** can pair the binds and treat the
+  lines between them as the span.
+- **It is a convention, not part of the contract.** No parser is required
+  to pair the binds. A dedicated span marker is deferred, not refused; the
+  scry-spec track will reconsider it when a second consumer outside one
+  project needs the wrapped span, when the pairing code has been written a
+  third time, when agents need "which lines does this comment cover"
+  answered from the index without opening the file, or when an outside
+  implementer files a change request for it.
+
+Two hazards come with the convention:
+
+- **A broken pair is invisible to the contract.** If one bind is deleted or
+  its pair id is mistyped, what remains is two valid binds. Only a reader
+  that implements the convention can notice, so a tool that relies on it
+  should check for unmatched pair ids itself.
+- **A stray closing sentinel line inside the wrapped text can break the
+  start bind.** FR2 scans forward from a bind opening for a line that
+  holds only `@scry.bind.end` (plus host comment delimiters, FR1). If
+  wrapped content contains such a line, the scan reads the start bind as a
+  block bind. Because the start bind already carries a comment on its own
+  line, FR2 treats that as a mixed inline and block form, which is an
+  error. Wrapped content that quotes the marker syntax needs care, for
+  example by not putting the sentinel alone on a line.
+
+The name for this is "paired-bind convention". The contract already uses
+"range" for a list of fragments such as `#FR1..FR5`, so `range` is not
+used as a marker name; it appears above only as the prefix inside the
+comment text.
+
 ## Versioning and stability
 
 When implementing tools:
