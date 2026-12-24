@@ -13,6 +13,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   version the reference Python implementations (scry-parse 1.2.x,
   scry-mcp) conform to. No spec text changed.
 
+## [1.3.3] - 2026-12-24
+
+### Added
+
+- **FR1 "Closing Sentinel Line".** A line closes a block only if the
+  sentinel `@scry.T.end` is all that remains after removing leading
+  whitespace, one host comment-opening prefix and one host
+  comment-closing suffix (`-->`, `*/`, `-}`, `*)`, `#>`). Text after the
+  sentinel (`@scry.bind.end <id>`) and the sentinel inside a prose line
+  do not close a block. The closing sentinel carries no data and is
+  never used to pair a closer with an opening. FR2's forward scan and
+  FR11.6 step 4 now refer to it.
+- Tests 35 to 37 (trailing text, sentinel inside prose, host
+  delimiters). Tests 30 to 34 are reserved by the v2.0 proposal.
+
+### Parser Compliance
+
+- scry-parse-ts already conforms (it compares the stripped line with
+  the bare sentinel). Checked 2026-12-24 against Tests 35 to 37.
+- scry-parse (Python) does not: it closes on `@scry.bind.end` anywhere
+  on a line (`re.search`). On Test 35 it returns the note as a comment;
+  on Test 36 it closes at the prose line and returns no comment.
+- scry-mcp's own parser (`domain/markers.py`, `_BIND_END_RE`) has the
+  same `\b` search and needs the same change.
+- No file in the reflection corpus has text after a closing sentinel
+  (25 lines containing `@scry.bind.end` counted, all either bare or
+  prose mentions), so tightening changes no existing record there.
+
+### Origin
+
+Found while reviewing the range-marker change request
+(`report.scry-spec-range-marker-cr-opinion~7c16f99e`). Decision logged
+as `v1.3.3-closing-sentinel-line` in
+`agent/runtime/tracks/scry-spec/state/decisions.yaml`.
+
 ## [1.3.2] - 2026-12-14
 
 ### Added
